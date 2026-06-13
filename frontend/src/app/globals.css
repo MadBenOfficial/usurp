@@ -1,0 +1,358 @@
+:root {
+  /* Carved monument palette */
+  --basalt: #14131a;
+  --surface: #1d1b24;
+  --surface-2: #262430;
+  --marble: #ece8f0;
+  --muted: #9a93a6;
+  --faint: #6b6576;
+  --accent: #3fb6a0;
+  --accent-dim: #2c8475;
+  --bronze: #c08a4e;
+  --bronze-dim: #8c6537;
+  --ok: #6ee7a8;
+  --danger: #d96b6b;
+  --hairline: rgba(236, 232, 240, 0.08);
+  --hairline-strong: rgba(236, 232, 240, 0.16);
+  --engrave: inset 0 1px 0 rgba(0, 0, 0, 0.6), inset 0 -1px 0 rgba(236, 232, 240, 0.04);
+  --emboss: inset 0 1px 0 rgba(236, 232, 240, 0.06), 0 1px 0 rgba(0, 0, 0, 0.5);
+  --radius: 2px;
+
+  --font-display: var(--font-cinzel), Georgia, 'Times New Roman', serif;
+  --font-body: var(--font-hanken), system-ui, -apple-system, sans-serif;
+  --font-mono: var(--font-martian), 'Courier New', monospace;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html,
+body {
+  background-color: var(--basalt);
+  color: var(--marble);
+  font-family: var(--font-body);
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  scroll-behavior: smooth;
+}
+
+body {
+  min-height: 100vh;
+  position: relative;
+  background-image:
+    radial-gradient(rgba(236, 232, 240, 0.02) 1px, transparent 1px);
+  background-size: 3px 3px;
+}
+
+a {
+  color: inherit;
+  text-decoration: none;
+}
+
+button {
+  font-family: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: inherit;
+}
+
+input,
+textarea {
+  font-family: inherit;
+}
+
+::selection {
+  background: var(--accent-dim);
+  color: var(--basalt);
+}
+
+:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+/* ---- typography helpers ---- */
+
+.display {
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.02em;
+}
+
+.mono {
+  font-family: var(--font-mono);
+  font-feature-settings: 'tnum' 1;
+}
+
+.micro-label {
+  font-family: var(--font-body);
+  text-transform: uppercase;
+  letter-spacing: 0.28em;
+  font-size: 0.66rem;
+  font-weight: 600;
+  color: var(--faint);
+}
+
+/* ---- structural primitives ---- */
+
+.stone {
+  background-color: var(--surface);
+  border: 1px solid var(--hairline);
+  border-radius: var(--radius);
+  box-shadow: var(--emboss);
+}
+
+.hairline {
+  height: 1px;
+  width: 100%;
+  background: var(--hairline-strong);
+}
+
+.chisel-rule {
+  height: 2px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--hairline-strong) 20%,
+    var(--hairline-strong) 80%,
+    transparent
+  );
+}
+
+.shell {
+  width: 100%;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 0 1.25rem;
+}
+
+/* ---- buttons ---- */
+
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 44px;
+  padding: 0 1.1rem;
+  border-radius: var(--radius);
+  font-weight: 600;
+  font-size: 0.92rem;
+  letter-spacing: 0.02em;
+  border: 1px solid var(--hairline-strong);
+  transition: transform 0.12s ease, background-color 0.15s ease, border-color 0.15s ease;
+}
+
+.btn:active {
+  transform: translateY(1px);
+}
+
+.btn-primary {
+  background-color: var(--accent);
+  color: var(--basalt);
+  border-color: var(--accent);
+  box-shadow: var(--emboss);
+}
+
+.btn-primary:hover {
+  background-color: #4ccab2;
+}
+
+.btn-ghost {
+  background-color: var(--surface-2);
+  color: var(--marble);
+}
+
+.btn-ghost:hover {
+  border-color: var(--accent-dim);
+  color: var(--accent);
+}
+
+.btn-bronze {
+  background-color: transparent;
+  color: var(--bronze);
+  border-color: var(--bronze-dim);
+}
+
+.btn-bronze:hover {
+  background-color: rgba(192, 138, 78, 0.08);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+/* ---- chips and badges ---- */
+
+.chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.45rem;
+  min-height: 44px;
+  padding: 0 0.85rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline-strong);
+  background-color: var(--surface-2);
+  box-shadow: var(--engrave);
+  font-size: 0.85rem;
+}
+
+.badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  padding: 0.2rem 0.55rem;
+  border-radius: var(--radius);
+  border: 1px solid var(--hairline-strong);
+  font-size: 0.66rem;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  font-weight: 600;
+}
+
+.badge-ok {
+  color: var(--ok);
+  border-color: rgba(110, 231, 168, 0.35);
+}
+
+.badge-danger {
+  color: var(--danger);
+  border-color: rgba(217, 107, 107, 0.35);
+}
+
+.badge-accent {
+  color: var(--accent);
+  border-color: rgba(63, 182, 160, 0.35);
+}
+
+.badge-bronze {
+  color: var(--bronze);
+  border-color: var(--bronze-dim);
+}
+
+/* ---- inputs ---- */
+
+.field {
+  width: 100%;
+  background-color: var(--basalt);
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--radius);
+  color: var(--marble);
+  padding: 0.7rem 0.8rem;
+  font-size: 0.95rem;
+  box-shadow: var(--engrave);
+  resize: vertical;
+}
+
+.field:focus {
+  outline: none;
+  border-color: var(--accent);
+}
+
+.field::placeholder {
+  color: var(--faint);
+}
+
+/* ---- engraved numerals ---- */
+
+.numeral {
+  font-family: var(--font-display);
+  font-weight: 700;
+  color: var(--marble);
+  text-shadow: 0 1px 0 rgba(0, 0, 0, 0.55);
+  line-height: 1;
+}
+
+/* ---- repelled / usurp stamps ---- */
+
+.stamp {
+  display: inline-block;
+  border: 3px solid currentColor;
+  border-radius: var(--radius);
+  padding: 0.3rem 0.9rem;
+  font-family: var(--font-display);
+  font-weight: 700;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  transform: rotate(-7deg);
+}
+
+.stamp-repelled {
+  color: var(--danger);
+}
+
+.stamp-usurp {
+  color: var(--accent);
+}
+
+/* ---- scrollbar ---- */
+
+::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--basalt);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--surface-2);
+  border-radius: var(--radius);
+  border: 2px solid var(--basalt);
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: var(--faint);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ---- modal responsive ---- */
+
+@media (max-width: 560px) {
+  .modal-shell {
+    max-width: 100% !important;
+    max-height: 100vh !important;
+    height: 100vh;
+    border-radius: 0 !important;
+  }
+}
+
+@keyframes shimmer {
+  0% {
+    background-position: 200% 0;
+  }
+  100% {
+    background-position: -200% 0;
+  }
+}
+
+/* ---- main layout ---- */
+
+.layout-grid {
+  display: grid;
+  grid-template-columns: 260px minmax(0, 1fr);
+  gap: 1.5rem;
+  align-items: start;
+}
+
+@media (max-width: 860px) {
+  .layout-grid {
+    grid-template-columns: 1fr;
+  }
+}
